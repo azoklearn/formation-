@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>noanweb — Crée des sites avec l'IA et vends-les, sans coder</title>
+<meta name="description" content="La formation complète pour créer des sites web avec l'IA et les vendre à de vrais clients — sans écrire une ligne de code. Vidéos, prompts prêts, prospection, devis & factures. Accompagnement jusqu'à ta première vente. 650 €, rentabilisée dès le premier site vendu.">
+<meta property="og:title" content="noanweb — Crée des sites avec l'IA. Vends-les. Sans coder.">
+<meta property="og:description" content="La méthode complète, de la prospection à la facture. Je t'accompagne jusqu'à ta première vente.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noanweb.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Archivo:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0C;
+  --bg2:#101012;
+  --surface:#151517;
+  --surface2:#1B1B1E;
+  --line:rgba(244,242,236,.08);
+  --line2:rgba(244,242,236,.14);
+  --text:#F4F2EC;
+  --muted:rgba(244,242,236,.55);
+  --faint:rgba(244,242,236,.32);
+  --accent:#CDFF57;
+  --accent-dim:rgba(205,255,87,.12);
+  --green:#34E3A0;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Archivo",sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --r:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#0B0B0C}
+
+/* ---------- grain ---------- */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- progress bar ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:10000;transition:width .1s linear}
+
+/* ---------- typographie ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.serif-i{font-style:italic;color:var(--accent)}
+.overline{
+  font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--faint);display:flex;align-items:center;gap:12px;
+}
+.overline::before{content:"";width:32px;height:1px;background:var(--accent)}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{position:relative}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}.rv-d5{transition-delay:.4s}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(11,11,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:22px;text-decoration:none;color:var(--text);letter-spacing:-.02em}
+.logo em{font-style:italic;color:var(--accent)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#0B0B0C;text-decoration:none;
+  font-family:var(--sans);font-weight:600;font-size:15px;
+  padding:14px 26px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  will-change:transform;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(205,255,87,.25)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn-ghost{
+  background:transparent;color:var(--text);border:1px solid var(--line2);
+}
+.btn-ghost:hover{box-shadow:none;border-color:var(--text);background:rgba(244,242,236,.04)}
+
+/* ---------- hero ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 70px;overflow:hidden}
+#hero-canvas{position:absolute;top:0;left:0;width:100%;height:100svh;z-index:0;opacity:.9}
+.hero-glow{
+  position:absolute;top:-20%;right:-15%;width:70vw;height:70vw;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(205,255,87,.07) 0%,transparent 60%);
+}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 32px;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line2);border-radius:100px;padding:8px 18px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);
+  margin-bottom:32px;background:rgba(11,11,12,.4);backdrop-filter:blur(8px);
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,227,160,.5)}50%{box-shadow:0 0 0 6px rgba(52,227,160,0)}}
+h1{font-size:clamp(38px,4.8vw,64px);max-width:16ch}
+.hero-sub{
+  margin-top:26px;font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:54ch;font-weight:300;
+}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-ctas{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.hero-stats{
+  display:flex;gap:0;margin-top:56px;border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.hstat{padding:28px 48px 0 0;margin-right:48px}
+.hstat .n{font-family:var(--serif);font-size:clamp(30px,3vw,42px);line-height:1}
+.hstat .n em{font-style:italic;color:var(--accent)}
+.hstat .l{font-size:13px;color:var(--faint);margin-top:8px;font-family:var(--mono);letter-spacing:.04em}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg2)}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:64px;white-space:nowrap}
+.marquee span::after{content:"✦";color:var(--accent);font-size:11px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- section header ---------- */
+.sec-head{display:flex;flex-direction:column;gap:24px;margin-bottom:72px}
+.sec-head h2{font-size:clamp(34px,4.6vw,62px);max-width:18ch}
+.sec-head p{color:var(--muted);max-width:56ch;font-weight:300;font-size:18px}
+
+/* ---------- programme (bento) ---------- */
+#programme{padding:140px 0;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:36px;position:relative;overflow:hidden;
+  transition:border-color .5s,transform .5s var(--ease);
+  display:flex;flex-direction:column;gap:14px;
+}
+.bcard:hover{border-color:var(--line2);transform:translateY(-4px)}
+.bcard.span3{grid-column:span 3}
+.bcard.span2{grid-column:span 2}
+.bcard h3{font-size:24px;font-family:var(--sans);font-weight:500;letter-spacing:-.01em}
+.bcard p{color:var(--muted);font-size:15.5px;font-weight:300}
+.bicon{
+  width:48px;height:48px;border-radius:14px;background:var(--accent-dim);
+  display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+}
+.bicon svg{stroke:var(--accent)}
+.bcard .num{
+  position:absolute;top:28px;right:32px;font-family:var(--serif);font-style:italic;
+  font-size:20px;color:var(--faint);
+}
+.bcard-feature{
+  grid-column:span 6;background:linear-gradient(120deg,var(--surface) 40%,rgba(205,255,87,.05));
+  flex-direction:row;align-items:center;gap:40px;flex-wrap:wrap;
+}
+.bcard-feature .bf-txt{flex:1;min-width:280px}
+.bcard-feature h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,38px)}
+.bcard-feature h3 em{font-style:italic;color:var(--accent)}
+.bcard-feature p{margin-top:12px;max-width:52ch}
+
+/* ---------- méthode ---------- */
+#methode{padding:140px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-left:1px solid var(--line)}
+.step{padding:8px 32px 8px 32px;border-right:1px solid var(--line);position:relative}
+.step .snum{
+  font-family:var(--serif);font-style:italic;font-size:clamp(52px,5vw,80px);
+  color:transparent;-webkit-text-stroke:1px rgba(244,242,236,.25);line-height:1;display:block;
+  transition:color .6s,-webkit-text-stroke-color .6s;
+}
+.step:hover .snum{color:var(--accent);-webkit-text-stroke:1px var(--accent)}
+.step h3{font-size:20px;font-family:var(--sans);font-weight:500;margin-top:24px}
+.step p{color:var(--muted);font-size:15px;margin-top:10px;font-weight:300}
+
+/* ---------- à propos ---------- */
+#noan{padding:140px 0;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center}
+.portrait{
+  aspect-ratio:4/5;border-radius:var(--r);position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(205,255,87,.16),transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(52,227,160,.08),transparent 50%),
+    var(--surface2);
+  border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+}
+.portrait .initial{font-family:var(--serif);font-style:italic;font-size:180px;color:rgba(244,242,236,.14)}
+.portrait .tag{
+  position:absolute;bottom:24px;left:24px;right:24px;
+  background:rgba(11,11,12,.7);backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:14px;padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.portrait .tag .name{font-family:var(--serif);font-size:20px}
+.portrait .tag .role{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.about-txt h2{font-size:clamp(32px,4vw,52px);margin-bottom:28px}
+.about-txt p{color:var(--muted);font-weight:300;margin-bottom:18px;max-width:56ch}
+.about-txt p strong{color:var(--text);font-weight:500}
+.about-facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.fact{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--text);
+  border:1px solid var(--line2);border-radius:100px;padding:10px 18px;
+  background:var(--surface);
+}
+.fact b{color:var(--accent);font-weight:500}
+
+/* ---------- prix ---------- */
+#prix{padding:150px 0}
+.price-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.price-left h2{font-size:clamp(36px,4.6vw,60px)}
+.price-left p{color:var(--muted);font-weight:300;margin-top:24px;max-width:48ch;font-size:18px}
+.guarantee{
+  margin-top:40px;border-left:2px solid var(--accent);padding:8px 0 8px 28px;
+}
+.guarantee h3{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--accent)}
+.guarantee p{margin-top:10px;font-size:16px}
+.price-card{
+  position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:28px;
+  padding:48px;overflow:hidden;
+}
+.price-card::before{
+  content:"";position:absolute;top:-60%;right:-40%;width:80%;height:120%;
+  background:radial-gradient(circle,rgba(205,255,87,.1),transparent 65%);pointer-events:none;
+}
+.price-card .pc-badge{
+  display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(205,255,87,.35);border-radius:100px;padding:7px 16px;margin-bottom:28px;
+}
+.price-line{display:flex;align-items:baseline;gap:14px}
+.price-line .p{font-family:var(--serif);font-size:clamp(60px,6vw,84px);line-height:1}
+.price-line .once{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.pc-sub{color:var(--muted);font-size:15px;margin-top:12px;font-weight:300}
+.pc-list{list-style:none;margin:36px 0;display:flex;flex-direction:column;gap:0}
+.pc-list li{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 0;
+  border-bottom:1px solid var(--line);font-size:15.5px;
+}
+.pc-list li:last-child{border-bottom:none}
+.pc-list svg{flex-shrink:0;margin-top:4px;stroke:var(--accent)}
+.price-card .btn{width:100%;justify-content:center;padding:18px;font-size:16px}
+.pc-note{text-align:center;font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:18px;letter-spacing:.03em}
+
+/* ---------- FAQ ---------- */
+#faq{padding:140px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start}
+.faq-list{display:flex;flex-direction:column}
+details{border-bottom:1px solid var(--line)}
+summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;
+  padding:28px 0;font-size:19px;font-weight:500;letter-spacing:-.01em;transition:color .3s;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary .plus{
+  flex-shrink:0;width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;font-weight:300;
+  transition:transform .45s var(--ease),background .3s,color .3s;
+}
+details[open] .plus{transform:rotate(45deg);background:var(--accent);color:#0B0B0C;border-color:var(--accent)}
+details p{color:var(--muted);font-weight:300;padding:0 60px 30px 0;margin-top:-6px}
+
+/* ---------- CTA final ---------- */
+#cta{padding:160px 0;text-align:center;position:relative;overflow:hidden}
+#cta::before{
+  content:"";position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);
+  width:90vw;height:70vh;background:radial-gradient(ellipse,rgba(205,255,87,.09),transparent 60%);pointer-events:none;
+}
+#cta .overline{justify-content:center}
+#cta .overline::before{display:none}
+#cta h2{font-size:clamp(40px,6.4vw,86px);max-width:16ch;margin:28px auto 0}
+#cta p{color:var(--muted);margin:28px auto 0;max-width:44ch;font-weight:300;font-size:18px}
+#cta .btn{margin-top:44px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.foot .logo{font-size:34px}
+.foot-links{display:flex;gap:28px}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .3s}
+.foot-links a:hover{color:var(--text)}
+.foot .fine{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .nav-links a:not(.btn){display:none}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bcard.span3,.bcard.span2{grid-column:span 2}
+  .bcard-feature{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line);padding:32px}
+  .about,.price-wrap,.faq-grid{grid-template-columns:1fr;gap:48px}
+  .portrait{max-width:420px}
+  #hero-canvas{opacity:.35}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  .nav-inner{padding:16px 22px}
+  .steps{grid-template-columns:1fr;border-left:none}
+  .step{border-right:none;padding:28px 0}
+  .hstat{padding-right:0;margin-right:32px}
+  .total-banner{padding:28px 24px}
+  details p{padding-right:0}
+  .hero-stats{margin-top:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">noan<em>web</em></a>
+    <div class="nav-links">
+      <a href="#programme">Programme</a>
+      <a href="#methode">Méthode</a>
+      <a href="#noan">Qui suis-je</a>
+      <a href="#faq">FAQ</a>
+      <a href="#prix" class="btn btn-sm">Rejoindre — 650&nbsp;€</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge rv"><span class="dot"></span>Accompagnement jusqu'à ta première vente</div>
+    <h1 class="rv rv-d1">Crée des sites avec l'IA. <span class="serif-i">Vends-les.</span> Sans écrire une ligne de code.</h1>
+    <p class="hero-sub rv rv-d2">La méthode complète que j'utilise pour livrer et facturer des sites à de vrais clients — de la prospection au virement. <strong>Vidéos, prompts prêts à l'emploi, devis, factures, et moi en direct pour t'accompagner.</strong></p>
+    <div class="hero-ctas rv rv-d3">
+      <a href="#prix" class="btn">Rejoindre la formation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#programme" class="btn btn-ghost">Découvrir le programme</a>
+    </div>
+    <div class="hero-stats rv rv-d4">
+      <div class="hstat"><div class="n"><em>20+</em></div><div class="l">sites livrés à des clients</div></div>
+      <div class="hstat"><div class="n">+10&nbsp;<em>k€</em></div><div class="l">encaissés en vendant des sites</div></div>
+      <div class="hstat"><div class="n"><em>1&nbsp;vente</em></div><div class="l">et la formation est remboursée</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Aucune ligne de code</span><span>Prompts prêts à l'emploi</span><span>Prospection</span><span>Devis &amp; Factures</span><span>Sessions Q/R en call</span><span>Rentabilisée en 1 vente</span>
+    <span>Aucune ligne de code</span><span>Prompts prêts à l'emploi</span><span>Prospection</span><span>Devis &amp; Factures</span><span>Sessions Q/R en call</span><span>Rentabilisée en 1 vente</span>
+  </div>
+</div>
+
+<!-- ============ PROGRAMME ============ -->
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="overline">01 — Ce que tu reçois</div>
+      <h2>Tout le système, <span class="serif-i">rien à deviner.</span></h2>
+      <p>Pas un cours théorique : une boîte à outils complète pour créer, vendre et facturer — dans l'ordre exact où tu en auras besoin.</p>
+    </div>
+
+    <div class="bento">
+      <div class="bcard span3 rv">
+        <span class="num">01</span>
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+        <h3>Vidéos d'explication</h3>
+        <p>La méthode filmée pas à pas : créer un site pro avec l'IA, du premier prompt à la mise en ligne. Tu regardes, tu reproduis, tu livres.</p>
+      </div>
+      <div class="bcard span3 rv rv-d1">
+        <span class="num">02</span>
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg></div>
+        <h3>Prompts prêts à l'emploi</h3>
+        <p>Mes prompts exacts, testés sur plus de 20 sites livrés. Copie, colle, adapte le nom du client — l'IA fait le reste.</p>
+      </div>
+      <div class="bcard span2 rv">
+        <span class="num">03</span>
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Sessions Q/R en call</h3>
+        <p>Des calls réguliers en petit groupe : tu poses tes questions, je débloque tes projets en direct.</p>
+      </div>
+      <div class="bcard span2 rv rv-d1">
+        <span class="num">04</span>
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>Devis &amp; factures</h3>
+        <p>Mes modèles prêts à envoyer pour paraître pro dès le premier contact — et te faire payer sans friction.</p>
+      </div>
+      <div class="bcard span2 rv rv-d2">
+        <span class="num">05</span>
+        <div class="bicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>Prospection</h3>
+        <p>Où trouver des clients, quoi leur dire, comment relancer. Le script complet pour décrocher tes premières missions.</p>
+      </div>
+      <div class="bcard bcard-feature rv">
+        <div class="bf-txt">
+          <h3>Je t'accompagne jusqu'à ta <em>première vente.</em></h3>
+          <p>Tu n'avances pas seul : je reste avec toi — calls, retours sur tes sites, aide sur tes devis — jusqu'à ce que ton premier client paie. C'est l'engagement de la formation.</p>
+        </div>
+        <a href="#prix" class="btn">Je me lance
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTHODE ============ -->
+<section id="methode">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="overline">02 — La méthode</div>
+      <h2>Quatre étapes. <span class="serif-i">Un virement.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="snum">01</span><h3>Apprends</h3><p>Les vidéos te montrent tout le process, sans jargon technique. Aucun prérequis.</p></div>
+      <div class="step rv rv-d1"><span class="snum">02</span><h3>Construis</h3><p>Avec mes prompts, tu crées ton premier site pro en quelques heures — pas en quelques mois.</p></div>
+      <div class="step rv rv-d2"><span class="snum">03</span><h3>Prospecte</h3><p>Tu appliques le script de prospection pour trouver des commerçants et artisans qui ont besoin d'un site.</p></div>
+      <div class="step rv rv-d3"><span class="snum">04</span><h3>Encaisse</h3><p>Devis signé, site livré, facture payée. Et je suis là à chaque étape jusqu'à ce que ça arrive.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section id="noan">
+  <div class="wrap">
+    <div class="about">
+      <div class="portrait rv">
+        <span class="initial">N</span>
+        <div class="tag">
+          <span class="name">Noan</span>
+          <span class="role">Web designer &amp; développeur</span>
+        </div>
+      </div>
+      <div class="about-txt rv rv-d1">
+        <div class="overline" style="margin-bottom:24px">03 — Qui suis-je</div>
+        <h2>Moi c'est <span class="serif-i">Noan.</span></h2>
+        <p>Web designer et développeur web depuis plus d'un an, <strong>100% autodidacte</strong> : personne ne m'a appris, j'ai tout construit seul — et c'est exactement pour ça que je sais te l'apprendre vite.</p>
+        <p>Aujourd'hui j'ai livré <strong>plus d'une vingtaine de sites</strong> à des restaurants, agences immobilières, salles de sport, artisans… et encaissé plus de 10&nbsp;000&nbsp;€ avec cette méthode — celle que je te transmets telle quelle.</p>
+        <p>Mon pari est simple : si moi j'y suis arrivé seul en partant de zéro, toi, accompagné, tu iras beaucoup plus vite.</p>
+        <div class="about-facts">
+          <span class="fact"><b>+1 an</b>&nbsp; d'activité</span>
+          <span class="fact"><b>20+</b>&nbsp; sites livrés</span>
+          <span class="fact"><b>100%</b>&nbsp; autodidacte</span>
+          <span class="fact"><b>noanweb.com</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIX ============ -->
+<section id="prix">
+  <div class="wrap">
+    <div class="price-wrap">
+      <div class="price-left rv">
+        <div class="overline" style="margin-bottom:24px">04 — Rejoindre</div>
+        <h2>Un site vendu, et c'est <span class="serif-i">remboursé.</span></h2>
+        <p>Les sites que je vends partent de 200&nbsp;€ à près de 1&nbsp;800&nbsp;€. Ta première vente couvre la formation — tout ce qui vient après, c'est du bénéfice.</p>
+        <div class="guarantee">
+          <h3>La garantie noanweb</h3>
+          <p>Je t'accompagne personnellement jusqu'à ta première vente. Tu n'es pas laissé seul avec des vidéos : on avance ensemble jusqu'au premier virement.</p>
+        </div>
+      </div>
+      <div class="price-card rv rv-d1">
+        <span class="pc-badge">Accès complet — à vie</span>
+        <div class="price-line"><span class="p">650&nbsp;€</span><span class="once">paiement unique</span></div>
+        <p class="pc-sub">Rentabilisée dès ton premier site vendu.</p>
+        <ul class="pc-list">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Toutes les vidéos d'explication, pas à pas</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mes prompts prêts à l'emploi, testés sur 20+ sites</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sessions questions/réponses en call</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Modèles de devis &amp; factures prêts à envoyer</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Méthode &amp; scripts de prospection complets</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Accompagnement personnel jusqu'à ta 1ère vente</li>
+        </ul>
+        <a href="https://wa.me/33766873915?text=Salut%20Noan%2C%20je%20veux%20rejoindre%20la%20formation%20%21" target="_blank" rel="noopener" class="btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Rejoindre via WhatsApp
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="pc-note">Places limitées — je veux pouvoir accompagner chacun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <div class="overline">05 — Questions</div>
+        <h2>On y répond <span class="serif-i">franchement.</span></h2>
+        <p>Une question qui n'est pas là ? Écris-moi, je réponds vite.</p>
+        <a href="https://wa.me/33766873915?text=Salut%20Noan%2C%20j%27ai%20une%20question%20sur%20la%20formation" target="_blank" rel="noopener" class="btn btn-ghost" style="align-self:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>Me poser une question</a>
+      </div>
+      <div class="faq-list rv rv-d1">
+        <details>
+          <summary>Je ne sais pas du tout coder, c'est un problème ?<span class="plus">+</span></summary>
+          <p>Non — c'est justement le principe. L'IA écrit le code, toi tu diriges. La formation te montre exactement quoi demander, avec mes prompts déjà prêts. Si tu sais écrire un message, tu sais créer un site avec cette méthode.</p>
+        </details>
+        <details>
+          <summary>Combien je peux facturer un site ?<span class="plus">+</span></summary>
+          <p>Mes sites partent de 200&nbsp;€ à près de 1&nbsp;800&nbsp;€ selon le projet, certains avec un renouvellement annuel — payés par virement ou en crypto. Un seul site vendu rembourse la formation.</p>
+        </details>
+        <details>
+          <summary>Combien de temps avant ma première vente ?<span class="plus">+</span></summary>
+          <p>Ça dépend de ton implication : la méthode se consomme en quelques jours, et la prospection peut donner des résultats dès les premières semaines. Ce que je garantis, c'est que je reste avec toi jusqu'à ce que cette première vente arrive.</p>
+        </details>
+        <details>
+          <summary>Comment se passe l'accompagnement ?<span class="plus">+</span></summary>
+          <p>Des sessions questions/réponses en call, des retours sur tes sites, de l'aide sur tes devis et ta prospection. Tu n'es jamais bloqué seul devant ton écran : tu poses ta question, je te débloque.</p>
+        </details>
+        <details>
+          <summary>Il faut du matériel ou des logiciels chers ?<span class="plus">+</span></summary>
+          <p>Un ordinateur et une connexion internet suffisent. Les outils IA utilisés ont des versions accessibles, et je te montre comment optimiser les coûts — ils sont largement couverts par la vente d'un seul site.</p>
+        </details>
+        <details>
+          <summary>« Remboursée dès la première vente », concrètement ?<span class="plus">+</span></summary>
+          <p>La formation coûte 650&nbsp;€. Dès que tu vends ton premier site — et je t'accompagne jusqu'à ce que ça arrive — tu récupères ta mise. Tout ce que tu factures ensuite, c'est ton bénéfice.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section id="cta">
+  <div class="wrap">
+    <div class="overline rv">Prêt quand tu l'es</div>
+    <h2 class="rv rv-d1">Ton premier virement n'attend que <span class="serif-i">toi.</span></h2>
+    <p class="rv rv-d2">Rejoins la formation aujourd'hui, vends ton premier site, rembourse ta mise — et garde la méthode à vie.</p>
+    <a href="#prix" class="btn rv rv-d3">Rejoindre la formation — 650&nbsp;€
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#hero" class="logo">noan<em>web</em></a>
+        <p class="fine" style="margin-top:14px">© 2026 noanweb.com — Tous droits réservés</p>
+      </div>
+      <div class="foot-links">
+        <a href="#programme">Programme</a>
+        <a href="#methode">Méthode</a>
+        <a href="#prix">Tarif</a>
+        <a href="https://wa.me/33766873915" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= NAV + PROGRESS ================= */
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', scrollY > 40);
+  const h = document.documentElement;
+  progress.style.width = (scrollY / (h.scrollHeight - h.clientHeight) * 100) + '%';
+},{passive:true});
+
+/* ================= REVEAL ================= */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* garde-fou : si l'observer ne se déclenche pas (contexte de rendu atypique), tout révéler */
+setTimeout(()=>{
+  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+},1500);
+
+</script>
+
+<!-- ================= 3D HERO (Three.js) ================= -->
+<script type="module">
+try{
+  const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+  camera.position.z = 9;
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // sphère wireframe principale
+  const geo = new THREE.IcosahedronGeometry(2.1, 2);
+  const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+    color:0xCDFF57, wireframe:true, transparent:true, opacity:.3
+  }));
+  group.add(wire);
+
+  // points aux sommets
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+    color:0xCDFF57, size:.04, transparent:true, opacity:.85, sizeAttenuation:true
+  }));
+  group.add(pts);
+
+  // anneau incliné
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(3.1, .006, 8, 160),
+    new THREE.MeshBasicMaterial({color:0xF4F2EC, transparent:true, opacity:.25})
+  );
+  ring.rotation.x = Math.PI/2.4;
+  group.add(ring);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.55, .004, 8, 160),
+    new THREE.MeshBasicMaterial({color:0xCDFF57, transparent:true, opacity:.16})
+  );
+  ring2.rotation.x = Math.PI/1.9;
+  ring2.rotation.y = .4;
+  group.add(ring2);
+
+  // particules d'ambiance
+  const n = 320, pos = new Float32Array(n*3);
+  for(let i=0;i<n*3;i++) pos[i] = (Math.random()-.5)*16;
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+    color:0xF4F2EC, size:.02, transparent:true, opacity:.4
+  }));
+  scene.add(stars);
+
+  // position du groupe : décalé à droite sur desktop
+  function layout(){
+    const w = innerWidth, h = Math.min(innerHeight, document.getElementById('hero').offsetHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+    const visH = 2*Math.tan(Math.PI/8)*camera.position.z;
+    const visW = visH*camera.aspect;
+    if(w > 960){
+      group.position.set(visW*.24, 0, 0);
+      group.scale.setScalar(Math.min(1, visW/9));
+    }else{
+      const s = Math.min(.7, visW/6.5);
+      group.position.set(visW*.2, visH*.3, 0);
+      group.scale.setScalar(s);
+    }
+  }
+  layout();
+  addEventListener('resize', layout);
+
+  let mx=0, my=0;
+  addEventListener('pointermove', e=>{
+    mx = (e.clientX/innerWidth - .5);
+    my = (e.clientY/innerHeight - .5);
+  },{passive:true});
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setAnimationLoop(t=>{
+    if(!reduced){
+      group.rotation.y = t*.00012 + mx*.35;
+      group.rotation.x = t*.00006 + my*.25;
+      ring.rotation.z = t*.0001;
+      ring2.rotation.z = -t*.00008;
+      stars.rotation.y = t*.00002;
+    }
+    renderer.render(scene, camera);
+  });
+}catch(e){
+  document.getElementById('hero-canvas').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
